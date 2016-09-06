@@ -13,6 +13,8 @@ from vivisect.const import *
 TARGET_NAME = "C:\\windows\\system32\\notepad.exe"
 EXE_FILE_FORMAT = ['elf','pe','macho']
 ```
+
+[TO BE CONTINUED]
 The vivisect.cli.VivCli class inherits most of the helper functions needed to explore executable object. 
 ```python
 python vw = viv_cli.VivCli()
