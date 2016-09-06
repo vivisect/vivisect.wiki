@@ -40,8 +40,8 @@ dir(vw)
 ```
 From now on you can query the object for various elements extracted from the target object. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context or additional information to the static analysis database
 ```python
-print("[+] Platform: %s" % vw.getMeta('Platform'))
-print("[+] Architecture: %s" % vw.getMeta('Architecture'))
+print("[*] Platform: %s" % vw.getMeta('Platform'))
+print("[*] Architecture: %s" % vw.getMeta('Architecture'))
 
 print("[+] Vivisect's static analysis engine recognize the following elements:")
 
@@ -55,7 +55,7 @@ print("\tBasic blocks: %d" % len(vw.getCodeBlocks()))
 print("\tLocations: %d" % len(vw.getLocations()))
 print("\tNames: %d" % len(vw.getNames()))
 ```
-Now we can choose an arbitrary functions and get some information related to them. For example the basic blocks in the function, the cross reference to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
+Now we can choose one arbitrary functions and get some information related to it. For example the basic blocks in the function, the cross reference to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
 ```python
 print("[+] Function analysis")
 for func in vw.getFunctions():
@@ -70,10 +70,11 @@ for func in vw.getFunctions():
 			print("\t\t%s" % (op))
 			va += len(op)
 	print("\tFunction's metas added by the analysis engine: %d" % (len(vw.getFunctionMetaDict(func))))
-	print("\tNow listing function's metas:")
+	print("\tNow listing function's meta name and values:")
 	for meta in vw.getFunctionMetaDict(func):
 		print("\t\t%s %s" % (meta, vw.getFunctionMeta(func, meta)))
 
 	break
 ```
+Now you can have seen the power of the framework
 To be continued...
