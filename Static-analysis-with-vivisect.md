@@ -55,5 +55,25 @@ print("\tBasic blocks: %d" % len(vw.getCodeBlocks()))
 print("\tLocations: %d" % len(vw.getLocations()))
 print("\tNames: %d" % len(vw.getNames()))
 ```
+Now we can choose an arbitrary functions and get some information related to them. For example the basic blocks in the function, the cross reference to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
+```python
+print("[+] Function analysis")
+for func in vw.getFunctions():
+	print("\tFunction address 0x%08x and name %s" % (func, vw.getName(func)))
+	print("\tCross references: %d" % len(vw.getXrefsTo(func)))
+	print("\tFunction's disassembled code:")
+	
+	for va, size, funcva in vw.getFunctionBlocks(func):
+		maxva = va + size
+		while va < maxva:
+			op = vw.parseOpcode(va)
+			print("\t\t%s" % (op))
+			va += len(op)
+	print("\tFunction's metas added by the analysis engine: %d" % (len(vw.getFunctionMetaDict(func))))
+	print("\tNow listing function's metas:")
+	for meta in vw.getFunctionMetaDict(func):
+		print("\t\t%s %s" % (meta, vw.getFunctionMeta(func, meta)))
 
+	break
+```
 To be continued...
