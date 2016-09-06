@@ -1,0 +1,55 @@
+Vivisect has an huge amount of static analysis features comparable to well knonw commercial product like IDA. The aim of this article is to introduce novice users to this powerfull python framework and its API with walk-through examples. Let's start with some boilerplate code.
+```python
+import sys
+
+VDB_ROOT = "C:\\vivisect-master"
+sys.path.append(VDB_ROOT)
+
+import vivisect.cli as viv_cli
+import vivisect.parsers as viv_parsers
+
+from vivisect.const import *
+
+TARGET_NAME = "C:\\windows\\system32\\notepad.exe"
+EXE_FILE_FORMAT = ['elf','pe','macho']
+```
+The vivisect.cli.VivCli class inherits most of the helper functions needed to explore executable object. 
+```python
+python vw = viv_cli.VivCli()
+```
+The vivisect.parsers class includes a lot of usefull functions to parse various binary format supported by the framework. First guess the exectuable format. Currently vivisect supports mainly PE and ELF binaries with limited MACH-O supports.
+```python
+parse_mod = viv_parsers.guessFormatFilename(TARGET_NAME)
+
+if parse_mod not in EXE_FILE_FORMAT:
+	print("[!] Executable file format not supported by vivisect...");
+```
+Let's start the automated analysis. Vivisect performs a multipass analysis and can be extended with user's plug-in. If you want you can see some diagnostic messages increasing verbosity with vw.verbose=4
+```python
+try:
+	vw.loadFromFile(TARGET_NAME, fmtname=parse_mod)
+	vw.analyze()
+except:
+	print("[!] Unexpected error: %s", sys.exc_info()[0])
+```
+After vivisect have performed various discovery passes, return an object filled-in with statically data extracted from the binary and dinamically generated information by the analysis engine. You can have a more in depth look at all the available methods using the pytohon's dir() function
+```python
+dir(vw)
+```
+From now on you can query the object for various elements extracted from the target object. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context or additional information to the static analysis database
+```python
+print("[+] Platform: %s" % vw.getMeta('Platform'))
+print("[+] Architecture: %s" % vw.getMeta('Architecture'))
+
+print("[+] Vivisect's static analysis engine recognize the following elements:")
+
+print("\tSegments: %d" % len(vw.getSegments()))
+print("\tFunctions: %d" % len(vw.getFunctions()))
+print("\tLinked libraries: %d" % len(vw.getLibraryDependancies()))
+print("\tRelocations: %d" % len(vw.getRelocations()))
+print("\tImports: %d" % len(vw.getImports()))
+print("\tExports: %d" % len(vw.getExports()))
+print("\tBasic blocks: %d" % len(vw.getCodeBlocks()))
+print("\tLocations: %d" % len(vw.getLocations()))
+print("\tNames: %d" % len(vw.getNames()))
+```
