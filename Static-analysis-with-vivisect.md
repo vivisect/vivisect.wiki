@@ -72,8 +72,15 @@ for func in vw.getFunctions():
 	print("\tNow listing function's meta name and values:")
 	for meta in vw.getFunctionMetaDict(func):
 		print("\t\t%s %s" % (meta, vw.getFunctionMeta(func, meta)))
-
-	break
+```
+Now I know you like hexdump. With vivisect you can also get a transcript of the function's raw byte
+```python
+	bytez = vw.readMemory(func, vw.getFunctionMeta(func, "Size"))
+	print("\tFunction's raw bytes:")
+	
+	while bytez:
+		print("\t\t%s" % ' '.join(x.encode('hex') for x in bytez[:32]))
+		bytez = bytez[32:]
 ```
 Now you can have seen the power of the framework
 [TO BE CONTINUED]
