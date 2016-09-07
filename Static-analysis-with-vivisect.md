@@ -14,7 +14,6 @@ TARGET_NAME = "C:\\windows\\system32\\notepad.exe"
 EXE_FILE_FORMAT = ['elf','pe','macho']
 ```
 
-[TO BE CONTINUED]
 The vivisect.cli.VivCli class inherits most of the helper functions needed to explore executable object. 
 ```python
 python vw = viv_cli.VivCli()
@@ -77,4 +76,4 @@ for func in vw.getFunctions():
 	break
 ```
 Now you can have seen the power of the framework
-To be continued...
+[TO BE CONTINUED]
