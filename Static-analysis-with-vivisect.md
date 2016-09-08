@@ -33,7 +33,7 @@ try:
 except:
 	print("[!] Unexpected error: %s", sys.exc_info()[0])
 ```
-After vivisect have performed various discovery passes, return an object filled-in with statically data extracted from the binary and dinamically generated information by the analysis engine. You can have a more in depth look at all the available methods using the pytohon's dir() function
+After vivisect have performed various discovery passes, return an object filled-in with statically data extracted from the binary and dinamically generated information by the analysis engine. You can have a more in depth look at all the available methods using the python's dir() function
 ```python
 dir(vw)
 ```
