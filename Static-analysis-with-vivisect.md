@@ -1,4 +1,4 @@
-Vivisect has an huge amount of static analysis features comparable to well knonw commercial product like IDA. The aim of this article is to introduce novice users to this powerfull python framework and its API with walk-through examples. Let's start with some boilerplate code.
+Vivisect has an huge amount of static analysis features comparable to well known commercial product like IDA. The aim of this article is to introduce novice users to this powerfull python framework and its API with walk-through examples. Let's start with some boilerplate code.
 ```python
 import sys
 
