@@ -23,7 +23,7 @@ The vivisect.parsers class includes a lot of usefull functions to parse various 
 parse_mod = viv_parsers.guessFormatFilename(TARGET_NAME)
 
 if parse_mod not in EXE_FILE_FORMAT:
-	print("[!] Executable file format not supported by vivisect...");
+	sys.exit("[!] Executable file format not supported by vivisect...");
 ```
 Let's start the automated analysis. Vivisect performs a multipass analysis and can be extended with user's plug-in. If you want you can see some diagnostic messages increasing verbosity with vw.verbose=4
 ```python
