@@ -25,7 +25,7 @@ parse_mod = viv_parsers.guessFormatFilename(TARGET_NAME)
 if parse_mod not in EXE_FILE_FORMAT:
 	sys.exit("[!] Executable file format not supported by vivisect...");
 ```
-Let's start the automated analysis. Vivisect performs a multipass analysis and can be extended with user's plug-in. If you want you can see some diagnostic messages increasing verbosity with vw.verbose=4
+Let's start the automated analysis. Vivisect performs a multipass analysis and can be extended with user's plug-ins. 
 ```python
 try:
 	vw.loadFromFile(TARGET_NAME, fmtname=parse_mod)
@@ -33,11 +33,15 @@ try:
 except:
 	print("[!] Unexpected error: %s", sys.exc_info()[0])
 ```
-After vivisect have performed various discovery passes, return an object filled-in with statically data extracted from the binary and dinamically generated information by the analysis engine. You can have a more in depth look at all the available methods using the python's dir() function
+If you want you can see some diagnostic messages increasing verbosity the analisys take place.
+```pyton
+vw.verbose=4
+```
+After vivisect have performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's dir() function.
 ```python
 dir(vw)
 ```
-From now on you can query the object for various elements extracted from the target object. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context or additional information to the static analysis database
+From now on you can query the object for various elements extracted from the target object. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context or additional information to the vivisect's analysis database.
 ```python
 print("[*] Platform: %s" % vw.getMeta('Platform'))
 print("[*] Architecture: %s" % vw.getMeta('Architecture'))
@@ -54,7 +58,7 @@ print("\tBasic blocks: %d" % len(vw.getCodeBlocks()))
 print("\tLocations: %d" % len(vw.getLocations()))
 print("\tNames: %d" % len(vw.getNames()))
 ```
-Now we can choose one arbitrary functions and get some information related to it. For example the basic blocks in the function, the cross reference to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
+Now we can choose one arbitrary functions and get some information related to it. For example the basic blocks in the function, the cross references to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
 ```python
 print("[+] Function analysis")
 for func in vw.getFunctions():
