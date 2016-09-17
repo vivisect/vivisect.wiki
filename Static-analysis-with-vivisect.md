@@ -87,7 +87,7 @@ Now I know you like hexdump. With vivisect you can also get a transcript of the 
 		bytez = bytez[32:]
 ```
 Now you can have seen the power of the framework. It was easy isn't it? 
-Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: LOC_OP an opcode, LOC_NUMBER an immediate numerical value (but not a pointer), LOC_STRING a null terminated string, and LOC_UNI a null terminated unicode string; see vivisect/vivisect/const.py for the full list.
+Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: LOC_OP an opcode, LOC_NUMBER an immediate numerical value (but not a pointer), LOC_STRING a null terminated string, and LOC_UNI a null terminated unicode string; see `vivisect/vivisect/const.py` for the full list.
 ```python
 from vivisect.const import *
 	
