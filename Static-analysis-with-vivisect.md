@@ -18,7 +18,7 @@ The vivisect.cli.VivCli class inherits most of the helper functions needed to ex
 ```python
 python vw = viv_cli.VivCli()
 ```
-The vivisect.parsers class includes a lot of usefull functions to parse various binary format supported by the framework. First guess the exectuable format. Currently vivisect supports mainly PE and ELF binaries with limited MACH-O supports.
+The vivisect.parsers class includes a lot of usefull functions to parse various binary format supported by the framework. First guess the exectuable format. Currently vivisect supports mainly `PE` and `ELF` binaries with limited `MACH-O` supports.
 ```python
 parse_mod = viv_parsers.guessFormatFilename(TARGET_NAME)
 
@@ -37,7 +37,7 @@ If you want you can see some diagnostic messages increasing verbosity the analis
 ```pyton
 vw.verbose=4
 ```
-After vivisect have performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's dir() function.
+After vivisect have performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's `dir()` function.
 ```python
 dir(vw)
 ```
@@ -87,7 +87,7 @@ Now I know you like hexdump. With vivisect you can also get a transcript of the 
 		bytez = bytez[32:]
 ```
 Now you can have seen the power of the framework. It was easy isn't it? 
-Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: LOC_OP an opcode, LOC_NUMBER an immediate numerical value (but not a pointer), LOC_STRING a null terminated string, and LOC_UNI a null terminated unicode string; see `vivisect/vivisect/const.py` for the full list.
+Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: `LOC_OP` an opcode, `LOC_NUMBER` an immediate numerical value (but not a pointer), `LOC_STRING` a null terminated string, and `LOC_UNI` a null terminated unicode string; see `vivisect/vivisect/const.py` for the full list.
 ```python
 from vivisect.const import *
 	
