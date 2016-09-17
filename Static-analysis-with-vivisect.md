@@ -86,5 +86,17 @@ Now I know you like hexdump. With vivisect you can also get a transcript of the 
 		print("\t\t%s" % ' '.join(x.encode('hex') for x in bytez[:32]))
 		bytez = bytez[32:]
 ```
-Now you can have seen the power of the framework
+Now you can have seen the power of the framework. It was easy isn't it? 
+Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: LOC_OP an opcode, LOC_NUMBER an immediate numerical value (but not a pointer), LOC_STRING a null terminated string, and LOC_UNI a null terminated unicode string; see vivisect/vivisect/const.py for the full list.
+```python
+from vivisect.const import *
+	
+print("\tEmbedded ASCII strings:")
+for ascii in vw.getLocations(LOC_STRING):
+	print("\t\t%s" % (vw.reprLocation(ascii)))
+	
+print("\tEmbedded Unicode strings:")
+for uni in vw.getLocations(LOC_UNI):
+	print("\t\t%s" % (vw.reprLocation(uni)))
+```
 [TO BE CONTINUED]
