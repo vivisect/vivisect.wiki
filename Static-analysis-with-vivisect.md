@@ -33,7 +33,7 @@ try:
 except:
 	print("[!] Unexpected error: %s", sys.exc_info()[0])
 ```
-If you want you can see some diagnostic messages increasing verbosity the analisys take place.`vw.verbose=4`
+If you want you can see some diagnostic messages increasing verbosity the analisys take place with `vw.verbose=4`.
 After vivisect have performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's `dir()` function.
 ```python
 dir(vw)
