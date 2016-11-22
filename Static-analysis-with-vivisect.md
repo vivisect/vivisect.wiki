@@ -34,11 +34,11 @@ except:
 	print("[!] Unexpected error: %s", sys.exc_info()[0])
 ```
 If you want you can see some diagnostic messages increasing verbosity the analisys take place with `vw.verbose=4`.
-After vivisect have performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's `dir()` function.
+After vivisect has performed multiple discovery passes, returns an object filled-in with statically data extracted from the binary and dinamically generated information returned by the analysis engine. You can have a more in depth look at all the available methods using the python's `dir()` function.
 ```python
 dir(vw)
 ```
-From now on you can query the object for various elements extracted from the target object. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context or additional information to the vivisect's analysis database.
+From now on you can query the object for various elements extracted from the target binary. The analysis engine - and also other pieces of the framework - use meta attribute to "label" or add some context and additional information to the vivisect's analysis database.
 ```python
 print("[*] Platform: %s" % vw.getMeta('Platform'))
 print("[*] Architecture: %s" % vw.getMeta('Architecture'))
@@ -55,7 +55,7 @@ print("\tBasic blocks: %d" % len(vw.getCodeBlocks()))
 print("\tLocations: %d" % len(vw.getLocations()))
 print("\tNames: %d" % len(vw.getNames()))
 ```
-Now we can choose one arbitrary functions and get some information related to it. For example the basic blocks in the function, the cross references to the current function, the metadata added by the analysis engine and, the disassembly code of the whole function.
+Now we can choose one arbitrary functions and get some information related to it. For example the basic blocks in the function, the cross references to the current function, the metadatas added by the analysis engine and, the disassembly code of the whole function.
 ```python
 print("[+] Function analysis")
 for func in vw.getFunctions():
@@ -74,7 +74,7 @@ for func in vw.getFunctions():
 	for meta in vw.getFunctionMetaDict(func):
 		print("\t\t%s %s" % (meta, vw.getFunctionMeta(func, meta)))
 ```
-Now I know you like hexdump. With vivisect you can also get a transcript of the function's raw bytes
+I know you like hexdump; with vivisect you can also get a transcript of the function's raw bytes
 ```python
 	bytez = vw.readMemory(func, vw.getFunctionMeta(func, "Size"))
 	print("\tFunction's raw bytes:")
@@ -83,8 +83,8 @@ Now I know you like hexdump. With vivisect you can also get a transcript of the 
 		print("\t\t%s" % ' '.join(x.encode('hex') for x in bytez[:32]))
 		bytez = bytez[32:]
 ```
-Now you can have seen the power of the framework. It was easy isn't it? 
-Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: `LOC_OP` an opcode, `LOC_NUMBER` an immediate numerical value (but not a pointer), `LOC_STRING` a null terminated string, and `LOC_UNI` a null terminated unicode string; see `vivisect/vivisect/const.py` for the full list.
+Now you have seen the power of the framework. It was enough easy isn't it? 
+Let me show how you can extract strings identified by the analysis engine. Vivisect's analysis engine mark locations it discovers with various "tag". The most commons are: `LOC_OP` for opcode, `LOC_NUMBER` for immediate numerical value (but not a pointer), `LOC_STRING` for null terminated string, and `LOC_UNI` corresponding to null terminated unicode string; see `vivisect/vivisect/const.py` for the full list.
 ```python
 from vivisect.const import *
 	
