@@ -67,7 +67,7 @@ for func in vw.getFunctions():
 		maxva = va + size
 		while va < maxva:
 			op = vw.parseOpcode(va)
-			print("\t\t%s" % (op))
+			print("\t\t0x%0X %s" % (va, op))
 			va += len(op)
 	print("\tFunction's metas added by the analysis engine: %d" % (len(vw.getFunctionMetaDict(func))))
 	print("\tNow listing function's meta name and values:")
